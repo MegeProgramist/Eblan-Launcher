@@ -1368,6 +1368,15 @@ install(TARGETS ${Launcher_Name}
     FRAMEWORK DESTINATION ${FRAMEWORK_DEST_DIR} COMPONENT Runtime
 )
 
+# GPL requires the license and notices to accompany binary distributions.
+install(FILES
+    "${CMAKE_SOURCE_DIR}/LICENSE"
+    "${CMAKE_SOURCE_DIR}/COPYING.md"
+    "${CMAKE_SOURCE_DIR}/NOTICE"
+    DESTINATION "."
+    COMPONENT Runtime
+)
+
 # Deploy PDBs
 if(CMAKE_CXX_LINKER_SUPPORTS_PDB)
     install(FILES $<TARGET_PDB_FILE:${Launcher_Name}> DESTINATION ${BINARY_DEST_DIR} OPTIONAL)

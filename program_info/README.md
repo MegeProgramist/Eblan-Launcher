@@ -1,7 +1,13 @@
-# Prism Launcher Program Info
+# Eblan Launcher Program Info
 
-This is Prism Launcher's program info which contains information about:
+This directory contains application branding and packaging metadata for
+Eblan Launcher:
 
-- Application name and logo (and branding in general)
-- Various URLs and API endpoints
-- Desktop file
+- application name, icon and installer metadata;
+- desktop file and AppStream metadata;
+- Windows resource files and icons;
+- portable-mode marker file.
+
+Eblan Launcher is a modified fork of Prism Launcher and is not affiliated with
+the Prism Launcher project. See the repository root `README.md` and `NOTICE`
+for details.
