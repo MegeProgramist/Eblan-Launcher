@@ -717,8 +717,13 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         m_settings->registerSetting("JsonEditor", QString());
 
         // Language
-        m_settings->registerSetting("Language", QString());
+        m_settings->registerSetting("Language", "ru");
         m_settings->registerSetting("UseSystemLocale", false);
+
+        // Default to Russian on first launch or when no language was chosen yet.
+        if (m_settings->get("Language").toString().isEmpty()) {
+            m_settings->set("Language", "ru");
+        }
 
         // Console
         m_settings->registerSetting("ShowConsole", false);

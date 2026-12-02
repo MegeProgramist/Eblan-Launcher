@@ -186,7 +186,7 @@ set(Launcher_LEGACY_FMLLIBS_BASE_URL "https://files.prismlauncher.org/fmllibs/" 
 ######## Set version numbers ########
 set(Launcher_VERSION_MAJOR 12)
 set(Launcher_VERSION_MINOR 0)
-set(Launcher_VERSION_PATCH 1)
+set(Launcher_VERSION_PATCH 2)
 
 set(Launcher_VERSION_NAME "${Launcher_VERSION_MAJOR}.${Launcher_VERSION_MINOR}.${Launcher_VERSION_PATCH}")
 set(Launcher_VERSION_NAME4 "${Launcher_VERSION_MAJOR}.${Launcher_VERSION_MINOR}.${Launcher_VERSION_PATCH}.0")
@@ -211,8 +211,8 @@ set(Launcher_IMGUR_CLIENT_ID "" CACHE STRING "Client ID you can get from Imgur w
 set(Launcher_BUG_TRACKER_URL "https://github.com/MegeProgramist/Eblan-Launcher/issues" CACHE STRING "URL for the bug tracker.")
 
 # Translations Platform URL (disabled)
-set(Launcher_TRANSLATIONS_URL "" CACHE STRING "URL for the translations platform.")
-set(Launcher_TRANSLATION_FILES_URL "" CACHE STRING "URL for the translations files.")
+set(Launcher_TRANSLATIONS_URL "https://hosted.weblate.org/projects/prismlauncher/launcher/" CACHE STRING "URL for the translations platform.")
+set(Launcher_TRANSLATION_FILES_URL "https://i18n.prismlauncher.org/" CACHE STRING "URL for the translations files.")
 
 # Matrix Space
 set(Launcher_MATRIX_URL "" CACHE STRING "URL to the Matrix Space")
