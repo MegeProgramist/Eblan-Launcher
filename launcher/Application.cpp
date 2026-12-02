@@ -719,10 +719,13 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         // Language
         m_settings->registerSetting("Language", "ru");
         m_settings->registerSetting("UseSystemLocale", false);
+        m_settings->registerSetting("EblanLanguageMigrated", false);
 
-        // Default to Russian on first launch or when no language was chosen yet.
-        if (m_settings->get("Language").toString().isEmpty()) {
+        // Default to Russian once for existing installations, then respect the user's choice.
+        if (!m_settings->get("EblanLanguageMigrated").toBool()) {
             m_settings->set("Language", "ru");
+            m_settings->set("UseSystemLocale", false);
+            m_settings->set("EblanLanguageMigrated", true);
         }
 
         // Console
