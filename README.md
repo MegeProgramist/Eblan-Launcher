@@ -14,11 +14,7 @@ It focuses on simple offline play and does not require a Microsoft account.
 ## Features
 
 - Offline accounts can be added without a Microsoft account.
-- No mandatory Microsoft login wizard.
-- Microsoft login and CurseForge integration are disabled because this fork
-  does not ship with Prism Launcher's API keys.
 - Automatic updates and the built-in news feed are disabled.
-- Windows builds are produced by GitHub Actions.
 
 ## Download
 
