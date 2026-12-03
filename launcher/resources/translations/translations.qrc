@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/translations">
+        <!-- Bundled Russian translation so the launcher works offline out of the box. -->
+        <file alias="mmc_ru.qm">mmc_ru.qm</file>
+        <file alias="index_v2.json">index_v2.json</file>
+    </qresource>
+</RCC>

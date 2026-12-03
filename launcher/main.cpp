@@ -51,6 +51,9 @@ int main(int argc, char* argv[])
 
     QPixmapCache::setCacheLimit(1024 * 20);
 
+    // Bundled translations are read while Application is being constructed.
+    Q_INIT_RESOURCE(translations);
+
     // initialize Qt
     Application app(argc, argv);
     switch (app.status()) {

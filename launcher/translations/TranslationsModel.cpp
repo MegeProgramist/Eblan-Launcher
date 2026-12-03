@@ -37,6 +37,9 @@
 #include "TranslationsModel.h"
 
 #include <QDebug>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <algorithm>
 #include <memory>
 #include <utility>
@@ -53,6 +56,7 @@
 #include "settings/SettingsObject.h"
 
 static constexpr QLatin1String g_defaultLangCode("en_US");
+static constexpr QLatin1String g_bundledLangCode("ru");
 
 namespace {
 enum class FileType : std::uint8_t { None, Qm, Po };
@@ -65,6 +69,40 @@ QString getSystemLocaleName()
 QString getSystemLanguage()
 {
     return getSystemLocaleName().split('_').front();
+}
+
+QString bundledFilePath(const QString& name)
+{
+    return QStringLiteral(":/translations/") + name;
+}
+
+void installBundledFile(const QDir& dir, const QString& name, bool replaceWhenDifferent)
+{
+    const QString sourcePath = bundledFilePath(name);
+    if (!QFile::exists(sourcePath)) {
+        return;
+    }
+
+    const QString destinationPath = dir.absoluteFilePath(name);
+    const QFileInfo destination(destinationPath);
+    if (destination.exists()) {
+        if (!replaceWhenDifferent || destination.size() == QFileInfo(sourcePath).size()) {
+            return;
+        }
+        QFile::remove(destinationPath);
+    }
+
+    if (!QFile::copy(sourcePath, destinationPath)) {
+        qWarning() << "Could not install bundled translation file" << name;
+    }
+}
+
+void installBundledTranslations(const QDir& dir)
+{
+    // Keep the language list as a fallback only; downloadIndex() refreshes it in the background.
+    installBundledFile(dir, QStringLiteral("index_v2.json"), false);
+    // The bundled Russian translation is authoritative and never needs to be downloaded.
+    installBundledFile(dir, QStringLiteral("mmc_ru.qm"), true);
 }
 }  // namespace
 
@@ -186,7 +224,12 @@ TranslationsModel::TranslationsModel(const QString& path, QObject* parent) : QAb
     d->m_dir.setPath(path);
     d->m_selectedLanguage = APPLICATION->settings()->get("Language").toString();
     FS::ensureFolderPathExists(path);
+    installBundledTranslations(d->m_dir);
     reloadLocalFiles();
+
+    // Apply the selected language right away instead of waiting for the translation index to be
+    // downloaded, so the very first launch is already localized (and works offline).
+    selectLanguage(d->m_selectedLanguage);
 
     d->watcher = new QFileSystemWatcher(this);
     connect(d->watcher, &QFileSystemWatcher::directoryChanged, this, &TranslationsModel::translationDirChanged);
@@ -568,6 +611,10 @@ void TranslationsModel::updateLanguage(const QString& key)
 {
     if (key == g_defaultLangCode) {
         qWarning() << "Cannot update builtin language" << key;
+        return;
+    }
+    if (key == g_bundledLangCode && QFile::exists(QStringLiteral(":/translations/mmc_ru.qm"))) {
+        // The translation ships with the launcher; there is nothing to download.
         return;
     }
     auto found = findLanguageAsOptional(key);
