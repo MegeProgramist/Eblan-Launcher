@@ -36,6 +36,7 @@
 #include "ui/themes/CatPack.h"
 #include <QDate>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QImageReader>
 #include <QRandomGenerator>
@@ -52,12 +53,17 @@ QString BasicCatPack::path() const
     const auto halloween = QDate(now.year(), 10, 31);
 
     QString cat = QString(":/backgrounds/%1").arg(m_id);
+    QString suffix;
     if (std::abs(now.daysTo(xmas)) <= 4) {
-        cat += "-xmas";
+        suffix = "-xmas";
     } else if (std::abs(now.daysTo(halloween)) <= 4) {
-        cat += "-spooky";
+        suffix = "-spooky";
     } else if (std::abs(now.daysTo(birthday)) <= 12) {
-        cat += "-bday";
+        suffix = "-bday";
+    }
+    // Only use a seasonal variant when the resource actually exists.
+    if (!suffix.isEmpty() && QFile::exists(cat + suffix)) {
+        return cat + suffix;
     }
     return cat;
 }

@@ -646,7 +646,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         // Theming
         m_settings->registerSetting("IconTheme", QString());
         m_settings->registerSetting("ApplicationTheme", QString());
-        m_settings->registerSetting("BackgroundCat", QString("kitteh"));
+        m_settings->registerSetting("BackgroundCat", QString("pig"));
 
         // Remembered state
         m_settings->registerSetting("LastUsedGroupForNewInstance", QString());
@@ -812,9 +812,20 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
 
         // The cat
         m_settings->registerSetting("EnableCat", true);
-        m_settings->registerSetting("TheCat", false);
+        m_settings->registerSetting("TheCat", true);
         m_settings->registerSetting("CatOpacity", 100);
-        m_settings->registerSetting("CatFit", "fit");
+        m_settings->registerSetting("CatFit", "stretch");
+        m_settings->registerSetting("EblanBackgroundMigrated", false);
+
+        // Default to the Eblan pig background once for existing installations.
+        if (!m_settings->get("EblanBackgroundMigrated").toBool()) {
+            m_settings->set("EnableCat", true);
+            m_settings->set("TheCat", true);
+            m_settings->set("BackgroundCat", "pig");
+            m_settings->set("CatOpacity", 100);
+            m_settings->set("CatFit", "stretch");
+            m_settings->set("EblanBackgroundMigrated", true);
+        }
 
         m_settings->registerSetting("StatusBarVisible", true);
 
